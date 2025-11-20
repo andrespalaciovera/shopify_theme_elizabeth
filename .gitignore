@@ -1,0 +1,6 @@
+# Ignore the entire .shopify directory
+.shopify
+.github
+.vscode
+node_modules
+src
