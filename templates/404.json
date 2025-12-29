@@ -1,0 +1,38 @@
+{
+    "name": "404 Template",
+    "sections": {
+        "template": {
+            "type": "template-404",
+            "blocks": {
+                "title-block":{
+                    "type": "title_404",
+                    "settings":{
+                        "title": "404- Not Found"
+                    }
+                },
+                "subtitle-block":{
+                    "type": "subtitle_404",
+                    "settings": {
+                        "subtext_title": "The page you are looking for does not exist."
+                    }
+                },
+                "button-block":{
+                    "type": "btn_404",
+                    "settings": {
+                        "button_text": "Go to Homepage",
+                        "button_link": "/"
+                    }
+                }
+            },
+            "block_order":[
+                "title-block",
+                "subtitle-block",
+                "button-block"
+            ],
+            "settings":{}
+        }
+    },
+    "order": [
+        "template"
+    ]
+}

@@ -1,0 +1,75 @@
+<div>
+    {% for block in section.blocks %}
+        {% case block.type %}
+            {% when 'title_404' %}
+                <div class="max-w-md">
+                    <div class="text-5xl font-bold my-4">{{ block.settings.title }}</div>
+                </div>
+            {% when 'subtitle_404' %}
+                <div class="text-base md:text-xl leading-normal">
+                    <p>{{ block.settings.subtext_title }}</p>
+                </div>
+            {% when 'btn_404' %}
+                {% if block.settings.btn_link == blank %}
+                        {% assign btn_link = shop.secure_url %}
+                    {% else %}
+                        {% assign btn_link = block.settings.btn_link %}
+                    
+                {% endif %}
+               <div class="my-4">
+                     <a href="{{ btn_link }}" class="px-4 inline py-2 text-base font-medium shadow bg-green-600 hover:bg-green-800 text-white rounded-sm">{{ block.settings.btn_title }}</a>
+               </div>
+        {% endcase %}
+    {% endfor %}
+</div>
+
+{% schema %}
+    {
+        "name": "Template 404",
+        "tag": "section",
+        "class": "flex items-center justify-center text-center py-7 h-screen",
+        "blocks": [
+            {
+                "type": "title_404",
+                "name": "Text Block",
+                "settings": [
+                    {
+                        "type": "text",
+                        "id": "title",
+                        "label": "404",
+                        "default": "404 Heading Title"
+                    }
+                ]
+            },
+            {
+                "type": "subtitle_404",
+                "name": "Subtext Block",
+                "settings": [
+                    {
+                        "type": "text",
+                        "id": "subtext_title",
+                        "label": "404 subtext title",
+                        "default": "The page you were looking for does not exist."
+                    }
+                ]
+            },
+            {
+                "type": "btn_404",
+                "name": "Button Block",
+                "settings": [
+                    {
+                        "type": "text",
+                        "id": "btn_title",
+                        "label": "404 Button Title",
+                        "default": "Back to Home"
+                    }, 
+                    {
+                        "type": "url",
+                        "id": "btn_link",
+                        "label": "404 Button Link",
+                    }
+                ]
+            }
+        ]
+    }
+{% endschema %}

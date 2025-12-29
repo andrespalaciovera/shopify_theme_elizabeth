@@ -1,0 +1,35 @@
+{
+  "sections": {
+    "template": {
+      "type": "template-article",
+      "blocks": {
+        "title": {
+          "type": "article-title"
+        },
+        "content": {
+          "type": "article-content"
+        },
+        "author": {
+          "type": "article-author"
+        },
+        "published_date": {
+          "type": "article-published-date"
+        },
+        "image": {
+          "type": "article-image"
+        }
+      },
+      "block_order": [
+        "title",
+        "author",
+        "published_date",
+        "image",
+        "content"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "template"
+  ]
+}
