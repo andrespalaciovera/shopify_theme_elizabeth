@@ -183,6 +183,7 @@
 
     getSelectedVariant(){
       this.currentVariant = this.getVariantsJSON().find(variant => {
+        console.log(variant.options);
         const findings = !variant.options.map(
             (option, index) => {
             return this.options[index] === option;
